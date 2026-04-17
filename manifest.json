@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Contrary PDF",
+  "version": "1.0.0",
+  "description": "A high-performance Chrome PDF viewer — fast, modern, with built-in annotations, drawing, text editing, and save-as-PDF.",
+  "author": "ayush.ue5",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "webNavigation",
+    "webRequest"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Contrary PDF — Open PDF Viewer",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/*",
+        "lib/*",
+        "assets/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

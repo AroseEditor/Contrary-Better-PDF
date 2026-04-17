@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrary PDF</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ TOP TOOLBAR ═══════════════════ -->
+  <header id="toolbar">
+    <div class="toolbar-group toolbar-left">
+      <button id="btn-sidebar" class="tb-btn" title="Toggle sidebar (Ctrl+B)">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-open" class="tb-btn" title="Open file (Ctrl+O)">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+      <span class="tb-sep"></span>
+      <button id="btn-zoom-out" class="tb-btn" title="Zoom out (Ctrl+-)">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="zoom-display" class="tb-btn zoom-display" title="Click to reset zoom">100%</button>
+      <button id="btn-zoom-in" class="tb-btn" title="Zoom in (Ctrl++)">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="tb-sep"></span>
+      <button id="btn-prev-page" class="tb-btn" title="Previous page">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="page-nav">
+        <input id="page-input" type="number" min="1" value="1" title="Go to page (Ctrl+G)">
+        <span id="page-total">/ 0</span>
+      </div>
+      <button id="btn-next-page" class="tb-btn" title="Next page">
+        <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- ═══ TOOLS ═══ -->
+    <div class="toolbar-group toolbar-center">
+      <div class="tool-group">
+        <button class="tb-btn tool-btn active" data-mode="select" title="Select text (V)">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 9-7 2-3 7z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tb-btn tool-btn" data-mode="highlight" title="Highlight selection (H)">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="17" width="18" height="4" rx="1" fill="currentColor" opacity="0.3"/></svg>
+        </button>
+        <button class="tb-btn tool-btn" data-mode="draw" title="Freehand draw (D)">
+          <svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tb-btn tool-btn" data-mode="textbox" title="Text box (T)">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 7h8M12 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="tb-btn tool-btn" data-mode="eraser" title="Eraser (E)">
+          <svg viewBox="0 0 24 24"><path d="M20 20H7l-4-4a1 1 0 010-1.41l9.59-9.59a2 2 0 012.82 0l4.24 4.24a2 2 0 010 2.82L13 18.59" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <span class="tb-sep"></span>
+      <!-- Color presets -->
+      <div class="color-presets">
+        <button class="color-dot" data-color="#ffe066" style="background:#ffe066" title="Yellow"></button>
+        <button class="color-dot active" data-color="#ef4444" style="background:#ef4444" title="Red"></button>
+        <button class="color-dot" data-color="#3b82f6" style="background:#3b82f6" title="Blue"></button>
+        <button class="color-dot" data-color="#22c55e" style="background:#22c55e" title="Green"></button>
+        <button class="color-dot" data-color="#000000" style="background:#000000;border:1px solid #555" title="Black"></button>
+      </div>
+      <select id="tool-stroke" title="Stroke width">
+        <option value="2">2px</option>
+        <option value="3" selected>3px</option>
+        <option value="5">5px</option>
+        <option value="8">8px</option>
+      </select>
+    </div>
+
+    <div class="toolbar-group toolbar-right">
+      <!-- Inline search -->
+      <div id="search-bar" class="search-bar hidden">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search-input" type="text" placeholder="Find in document…" autocomplete="off">
+        <span id="search-count"></span>
+        <button id="btn-search-prev" class="tb-btn small">
+          <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-search-next" class="tb-btn small">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-search-close" class="tb-btn small">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button id="btn-search" class="tb-btn" title="Search (Ctrl+F)">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-undo" class="tb-btn" title="Undo (Ctrl+Z)">
+        <svg viewBox="0 0 24 24"><path d="M3 10h10a5 5 0 015 5v2M3 10l5-5M3 10l5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-redo" class="tb-btn" title="Redo (Ctrl+Y)">
+        <svg viewBox="0 0 24 24"><path d="M21 10H11a5 5 0 00-5 5v2M21 10l-5-5M21 10l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="tb-sep"></span>
+      <button id="btn-theme" class="tb-btn" title="Toggle dark / light mode">
+        <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-ai" class="tb-btn" title="AI Assistant">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.09 6.26L20.18 9l-5 4.27L16.18 20 12 16.9 7.82 20l1-6.73-5-4.27 6.09-.74z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="btn-save-pdf" class="tb-btn save-btn" title="Save as PDF">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M17 21v-8H7v8M7 3v5h8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-print" class="tb-btn" title="Print (Ctrl+P)">
+        <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="6" y="14" width="12" height="8" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ MAIN LAYOUT ═══════════════════ -->
+  <div id="main">
+    <!-- Left sidebar -->
+    <aside id="sidebar-left">
+      <div class="sidebar-tabs">
+        <button class="stab active" data-panel="thumbs">Thumbnails</button>
+        <button class="stab" data-panel="outline">Outline</button>
+      </div>
+      <div id="panel-thumbs" class="sidebar-panel active">
+        <div id="thumb-list"></div>
+      </div>
+      <div id="panel-outline" class="sidebar-panel">
+        <div id="outline-tree"></div>
+      </div>
+    </aside>
+
+    <!-- Viewer -->
+    <div id="viewer-wrap">
+      <div id="viewer"></div>
+      <!-- Drawing overlay canvas — viewport sized, redraws on scroll -->
+      <canvas id="draw-canvas"></canvas>
+    </div>
+
+    <!-- Right sidebar — AI -->
+    <aside id="sidebar-right" class="hidden">
+      <div class="sidebar-header">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2l2.09 6.26L20.18 9l-5 4.27L16.18 20 12 16.9 7.82 20l1-6.73-5-4.27 6.09-.74z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+        <h3>AI Assistant</h3>
+        <button id="btn-close-ai" class="tb-btn small">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div id="ai-body">
+        <div id="ai-actions">
+          <button class="ai-action-btn" data-action="summarize">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            Summarize Document
+          </button>
+          <button class="ai-action-btn" data-action="explain">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+            Explain Selection
+          </button>
+          <button class="ai-action-btn" data-action="ask">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Ask About This PDF
+          </button>
+        </div>
+        <div id="ai-chat" class="hidden">
+          <div id="ai-messages"></div>
+          <div id="ai-input-wrap">
+            <textarea id="ai-input" rows="2" placeholder="Ask a question about this PDF…"></textarea>
+            <button id="btn-ai-send" class="tb-btn">
+              <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ═══════════════════ LOADING OVERLAY ═══════════════════ -->
+  <div id="loading" class="hidden">
+    <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+    <p>Loading PDF…</p>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- Hidden file input -->
+  <input type="file" id="file-picker" accept=".pdf,application/pdf" hidden>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script src="../lib/pdf.min.js"></script>
+  <script src="../lib/pdf-lib.min.js"></script>
+  <script src="pdf-engine.js"></script>
+  <script src="annotations.js"></script>
+  <script src="ui.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

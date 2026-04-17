@@ -1,0 +1,7 @@
+node_modules/
+*.crx
+*.pem
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
